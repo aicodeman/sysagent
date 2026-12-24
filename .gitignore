@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+config.json
+.env
+*.log
+data/
+usage/
+audit.jsonl
+approvals/
+sessions/
+reports/
+workspace/

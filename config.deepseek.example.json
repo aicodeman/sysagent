@@ -1,0 +1,65 @@
+{
+  "_comment_profile": "预设 B：DeepSeek V4.1 Flash（官方直连，模型名 deepseek-flash，最新版 V4.1-Flash-1214）。高峰时段 9:00-12:00 / 14:00-18:00 输入 2 元、输出 8 元每百万 token；闲时减半。",
+  "provider": {
+    "name": "deepseek-flash",
+    "base_url": "https://api.deepseek.com",
+    "api_key_env": "SYSAGENT_API_KEY",
+    "api_key": "",
+    "model": "deepseek-flash",
+    "heartbeat_model": "deepseek-flash",
+    "temperature": 0.3,
+    "timeout_sec": 90,
+    "max_retries": 3,
+    "pricing_cny_per_million": {
+      "input": 2.0,
+      "output": 8.0,
+      "cached_input": 0.04
+    }
+  },
+  "agent": {
+    "data_dir": "/var/lib/sysagent",
+    "heartbeat_enabled": true,
+    "heartbeat_every_minutes": 60,
+    "active_hours": "00:00-23:59",
+    "daily_budget_cny": 20.0,
+    "max_tool_rounds": 8,
+    "max_history_messages": 24,
+    "auto_restart_services": [],
+    "critical_services": ["sshd", "NetworkManager"],
+    "alert_thresholds": {
+      "disk_percent": 85,
+      "mem_percent": 90,
+      "load_per_cpu": 2.0
+    }
+  },
+  "security": {
+    "allow_write": false,
+    "allow_privileged": false,
+    "approval_ttl_hours": 24,
+    "command_timeout_sec": 30,
+    "max_output_chars": 12000,
+    "allowed_readonly_commands": [
+      "uptime", "date", "hostname", "uname", "whoami", "id",
+      "df", "free", "ps", "top", "w", "last", "ss", "ip",
+      "systemctl", "journalctl", "dmesg", "lscpu", "lsblk",
+      "ls", "cat", "head", "tail", "grep", "find", "du",
+      "stat", "env", "crontab", "nmcli", "ping"
+    ],
+    "service_restart_whitelist": ["nginx", "sshd", "docker", "NetworkManager", "cron", "rsyslog"],
+    "readable_paths": ["/etc", "/var/log", "/proc", "/sys", "/home", "/opt", "/srv", "/tmp"],
+    "writable_paths": ["/var/lib/sysagent/workspace", "/tmp/sysagent"],
+    "deny_path_patterns": [
+      "/etc/shadow", "/etc/gshadow", "/etc/sudoers",
+      "/.ssh/", "id_rsa", "id_ed25519", ".env", "credentials",
+      "oauth.json", "auth-profiles.json", "private_key", "*.pem", "*.key"
+    ],
+    "deny_command_patterns": [
+      "rm\\s+-rf?\\s+/", "mkfs", "dd\\s+if=", "shutdown", "reboot", "halt", "poweroff",
+      "curl[^|]*\\|\\s*(ba)?sh", "wget[^|]*\\|\\s*(ba)?sh",
+      "chmod\\s+777", "chown\\s+-R\\s+root", "passwd", "useradd", "userdel",
+      "iptables\\s+-F", "ufw\\s+disable", "systemctl\\s+(stop|disable)\\s+sshd",
+      "history\\s*-c", ">\\s*/dev/sd", "base64\\s+-d"
+    ],
+    "env_allowlist": ["PATH", "LANG", "LC_ALL", "TZ", "HOME"]
+  }
+}

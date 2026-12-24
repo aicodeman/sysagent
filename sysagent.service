@@ -1,0 +1,32 @@
+[Unit]
+Description=sysagent - Self-hosted Linux ops agent
+Documentation=file:///opt/sysagent/cli.py
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sysagent
+Group=sysagent
+WorkingDirectory=/opt/sysagent
+Environment=HOME=/var/lib/sysagent
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=-/etc/sysagent/env
+ExecStart=__PYTHON__ /opt/sysagent/cli.py --config /etc/sysagent/config.json daemon
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/sysagent /tmp/sysagent
+
+[Install]
+WantedBy=multi-user.target
